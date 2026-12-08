@@ -7,8 +7,8 @@ applied AI. Single static page, no build step, no dependencies beyond Google Fon
 
 ## Contents
 
-- `index.html` — the whole site (HTML + CSS + JS in one file), dark theme
-- `img/` — deep-sea photography (CC BY-SA 4.0, credited in the footer)
+- `index.html` — the whole site (HTML + CSS + JS in one file), tropical palette
+- `img/` — tropical beach photography (CC BY 4.0, credited in the footer)
 - `Dockerfile` + `nginx.conf` — nginx image serving the page with cache revalidation
   (no-cache + ETag) and gzip
 - `.dockerignore` — keeps docs and git metadata out of the image
