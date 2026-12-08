@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="abyss">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,63 +10,78 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --abyss:#04090f;
-    --line:rgba(120,196,255,.14);
-    --line-strong:rgba(120,196,255,.28);
-    --foam:#e9f5ff;
-    --muted:#8fabc4;
-    --aqua:#5fd0ff;
+    --bg:#04090f; --bg2:#0b1a2a; --ink:#e9f5ff; --muted:#8fabc4;
+    --accent:#5fd0ff; --warm:#ffd08a;
+    --line:rgba(120,196,255,.14); --line-strong:rgba(120,196,255,.28);
+    --hero:url("img/hero-abyss.jpg"); --band:url("img/dolphin-pod.jpg");
+  }
+  html[data-theme="lagoon"]{
+    --bg:#04161a; --bg2:#062a2f; --ink:#eafaf4; --muted:#8fb8ad;
+    --accent:#63e6b8; --warm:#ffca7a;
+    --line:rgba(99,230,184,.16); --line-strong:rgba(99,230,184,.32);
+    --hero:url("img/hero-lagoon.jpg"); --band:url("img/band-manta.jpg");
+  }
+  html[data-theme="drift"]{
+    --bg:#060a1c; --bg2:#0c1430; --ink:#eaf0ff; --muted:#97a6c8;
+    --accent:#8fb0ff; --warm:#ff9d7a;
+    --line:rgba(143,176,255,.16); --line-strong:rgba(143,176,255,.3);
+    --hero:url("img/hero-drift.jpg"); --band:url("img/band-manta.jpg");
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{
-    margin:0;background:var(--abyss);color:var(--foam);
+  body{margin:0;background:var(--bg);color:var(--ink);
     font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
     line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
-  }
+    transition:background .5s ease,color .5s ease}
   h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;letter-spacing:-.01em;margin:0}
   a{color:inherit}
   .wrap{width:min(1140px,92vw);margin-inline:auto}
-  .glow{position:fixed;inset:0;pointer-events:none;z-index:0;
-    background:
-      radial-gradient(900px 500px at 80% -10%,rgba(13,134,196,.28),transparent 65%),
-      radial-gradient(800px 600px at 0% 60%,rgba(9,60,102,.35),transparent 60%);}
-  main,header,footer{position:relative;z-index:1}
 
   header{position:sticky;top:0;z-index:30;backdrop-filter:blur(16px);
-    background:rgba(4,9,15,.72);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;gap:2rem;height:70px}
-  .brand{display:flex;align-items:center;gap:.65rem;font-weight:600;text-decoration:none;letter-spacing:-.01em}
-  .mark{width:26px;height:26px;border-radius:50%;
-    background:radial-gradient(circle at 32% 30%,#9fe6ff,#1e9ad6 45%,#04263f 100%);
-    box-shadow:0 0 18px rgba(95,208,255,.5),inset 0 0 0 1px rgba(255,255,255,.25)}
-  .nav ul{display:flex;gap:1.9rem;list-style:none;margin:0;padding:0;font-size:.93rem}
+    background:color-mix(in srgb,var(--bg) 82%,transparent);
+    border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;height:70px}
+  .brand{display:flex;align-items:center;gap:.65rem;font-weight:600;text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+  .mark{width:26px;height:26px;border-radius:50%;flex:none;
+    background:radial-gradient(circle at 32% 30%,#fff6e6,var(--accent) 45%,var(--bg2) 100%);
+    box-shadow:0 0 18px color-mix(in srgb,var(--accent) 45%,transparent),inset 0 0 0 1px rgba(255,255,255,.25)}
+  .nav ul{display:flex;gap:1.7rem;list-style:none;margin:0;padding:0;font-size:.92rem}
   .nav a{text-decoration:none;color:var(--muted);transition:color .2s}
-  .nav a:hover{color:var(--foam)}
+  .nav a:hover{color:var(--ink)}
+
+  /* theme switcher */
+  .themes{display:flex;align-items:center;gap:.35rem;padding:.25rem;border-radius:999px;
+    border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .themes button{appearance:none;border:0;cursor:pointer;font:inherit;font-size:.78rem;
+    padding:.4rem .75rem;border-radius:999px;background:transparent;color:var(--muted);
+    display:flex;align-items:center;gap:.42rem;transition:background .2s,color .2s}
+  .themes button:hover{color:var(--ink)}
+  .themes button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--ink)}
+  .dot{width:9px;height:9px;border-radius:50%;flex:none}
+
   .btn{display:inline-block;padding:.72rem 1.3rem;border-radius:999px;text-decoration:none;
     font-size:.92rem;font-weight:500;border:1px solid var(--line-strong);
-    background:rgba(95,208,255,.1);color:var(--foam);
+    background:rgba(255,255,255,.04);color:var(--ink);
     transition:background .2s,transform .2s,border-color .2s}
-  .btn:hover{background:rgba(95,208,255,.2);transform:translateY(-1px);border-color:var(--aqua)}
-  .btn.solid{background:var(--aqua);color:#03202f;border-color:var(--aqua);font-weight:600}
-  .btn.solid:hover{background:#8ae0ff;border-color:#8ae0ff}
+  .btn:hover{background:rgba(255,255,255,.09);transform:translateY(-1px);border-color:var(--accent)}
+  .btn.solid{background:var(--accent);color:#03202f;border-color:var(--accent);font-weight:600}
+  .btn.solid:hover{filter:brightness(1.08)}
 
   .hero{position:relative;padding:8rem 0 7rem;overflow:hidden;
-    background:
-      linear-gradient(180deg,rgba(4,9,15,.55),rgba(4,9,15,.86) 55%,var(--abyss) 96%),
-      url("img/dolphin-hero.jpg") center/cover no-repeat}
+    background:linear-gradient(180deg,rgba(4,9,15,.5),rgba(4,9,15,.86) 55%,var(--bg) 96%),var(--hero) center/cover no-repeat;
+    transition:background-image .5s ease}
   .hero::after{content:"";position:absolute;inset:0;
-    background:linear-gradient(180deg,rgba(4,9,15,.35),transparent 45%,rgba(4,9,15,.9) 100%);pointer-events:none}
+    background:linear-gradient(180deg,rgba(4,9,15,.25),transparent 45%,var(--bg) 100%);pointer-events:none}
   .hero .wrap{position:relative;z-index:2}
-  .eyebrow{display:inline-flex;align-items:center;gap:.55rem;font-size:.75rem;letter-spacing:.16em;
-    text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:1.3rem}
+  .eyebrow{display:inline-flex;align-items:center;gap:.55rem;font-size:.74rem;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:1.3rem}
   .eyebrow::before{content:"";width:26px;height:1px;background:currentColor;opacity:.7}
   .hero h1{font-size:clamp(2.5rem,6vw,4.8rem);max-width:15ch;text-shadow:0 2px 40px rgba(0,0,0,.6)}
-  .hero h1 em{font-style:italic;color:var(--aqua)}
+  .hero h1 em{font-style:italic;color:var(--accent)}
   .hero p{max-width:50ch;font-size:1.1rem;color:#c3d7e8;margin:1.5rem 0 2.2rem}
   .actions{display:flex;gap:.8rem;flex-wrap:wrap}
   .hero-meta{display:flex;gap:2.6rem;margin-top:3.6rem;flex-wrap:wrap;font-size:.86rem;color:var(--muted)}
-  .hero-meta b{display:block;font-family:Fraunces,serif;font-size:1.8rem;color:var(--foam);font-weight:600}
+  .hero-meta b{display:block;font-family:Fraunces,serif;font-size:1.8rem;color:var(--ink);font-weight:600}
 
   section{padding:5.5rem 0}
   .sec-head{max-width:60ch;margin-bottom:3rem}
@@ -75,44 +90,50 @@
 
   .grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(265px,1fr))}
   .card{position:relative;border:1px solid var(--line);border-radius:20px;padding:1.8rem;
-    background:linear-gradient(180deg,rgba(13,34,55,.72),rgba(7,19,32,.72));
+    background:linear-gradient(180deg,color-mix(in srgb,var(--bg2) 78%,transparent),color-mix(in srgb,var(--bg) 78%,transparent));
     transition:transform .25s,border-color .25s,box-shadow .25s;overflow:hidden}
   .card::before{content:"";position:absolute;inset:-1px -1px auto;height:1px;
-    background:linear-gradient(90deg,transparent,rgba(95,208,255,.55),transparent);opacity:0;transition:opacity .25s}
-  .card:hover{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:0 24px 60px -40px rgba(95,208,255,.55)}
+    background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 55%,transparent),transparent);
+    opacity:0;transition:opacity .25s}
+  .card:hover{transform:translateY(-4px);border-color:var(--line-strong);
+    box-shadow:0 24px 60px -40px color-mix(in srgb,var(--accent) 55%,transparent)}
   .card:hover::before{opacity:1}
-  .card .kicker{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--aqua);font-weight:600}
+  .card .kicker{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--warm);font-weight:600}
   .card h3{font-size:1.32rem;margin:.65rem 0 .6rem}
   .card p{color:var(--muted);font-size:.94rem;margin:0 0 1.2rem}
-  .weeks{display:flex;justify-content:space-between;font-size:.82rem;color:#9db9ce;
+  .weeks{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);
     border-top:1px solid var(--line);padding-top:.9rem}
 
-  .band-section{position:relative;
-    background:linear-gradient(180deg,rgba(4,9,15,.78),rgba(4,9,15,.62) 40%,rgba(4,9,15,.9)),
-      url("img/dolphin-pod.jpg") center 55%/cover no-repeat;border-block:1px solid var(--line)}
+  .band-section{position:relative;border-block:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(4,9,15,.8),rgba(4,9,15,.66) 40%,rgba(4,9,15,.9)),var(--band) center 55%/cover no-repeat;
+    transition:background-image .5s ease}
   .band{display:grid;grid-template-columns:1.25fr .75fr;gap:2rem;align-items:center;
-    background:rgba(4,12,20,.6);border:1px solid var(--line);border-radius:24px;padding:3rem;
-    backdrop-filter:blur(6px)}
+    background:color-mix(in srgb,var(--bg) 72%,transparent);border:1px solid var(--line);
+    border-radius:24px;padding:3rem;backdrop-filter:blur(6px)}
   .band h2{font-size:clamp(1.7rem,2.8vw,2.4rem)}
   .band p{color:var(--muted);margin:.8rem 0 0}
 
   .steps{display:grid;gap:1.8rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:3.5rem}
   .step{position:relative;padding-left:3.1rem}
   .step::before{content:attr(data-n);position:absolute;left:0;top:-2px;width:32px;height:32px;border-radius:50%;
-    display:grid;place-items:center;font-family:Fraunces,serif;color:var(--aqua);
-    background:rgba(95,208,255,.09);border:1px solid var(--line-strong)}
+    display:grid;place-items:center;font-family:Fraunces,serif;color:var(--accent);
+    background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px solid var(--line-strong)}
   .step h3{font-size:1.08rem;margin-bottom:.35rem}
   .step p{margin:0;font-size:.93rem;color:var(--muted)}
 
   footer{border-top:1px solid var(--line);padding:2.8rem 0 2.2rem;font-size:.86rem;color:var(--muted)}
   .foot{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
-  .credits{font-size:.76rem;color:#6d8698;margin-top:1.2rem;max-width:70ch}
-  .credits a{color:#8fb4cc}
+  .credits{font-size:.76rem;color:color-mix(in srgb,var(--muted) 80%,#000);margin-top:1.2rem;max-width:70ch}
+  .credits a{color:var(--muted)}
   .foot a{text-decoration:none}
-  .foot a:hover{color:var(--foam)}
+  .foot a:hover{color:var(--ink)}
 
-  @media (max-width:760px){
+  @media (max-width:860px){
     .nav ul{display:none}
+    .themes{margin-left:auto}
+    .brand span.long{display:none}
+  }
+  @media (max-width:760px){
     .hero{padding:5.5rem 0 4.5rem}
     .band{grid-template-columns:1fr;padding:2rem}
     section{padding:3.8rem 0}
@@ -121,15 +142,15 @@
   @media (max-width:520px){
     .eyebrow{font-size:.68rem;letter-spacing:.1em;flex-wrap:nowrap;white-space:nowrap}
     .eyebrow::before{width:16px}
+    .themes button span.label{display:none}
   }
 </style>
 </head>
 <body>
-<div class="glow" aria-hidden="true"></div>
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span> Blue Ocean Academy</a>
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span> <span class="long">Blue Ocean Academy</span></a>
     <nav aria-label="Primary">
       <ul>
         <li><a href="#programs">Programs</a></li>
@@ -137,14 +158,18 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <a class="btn solid" href="#contact">Apply</a>
+    <div class="themes" role="group" aria-label="Theme">
+      <button type="button" data-set="abyss" aria-pressed="true"><span class="dot" style="background:#5fd0ff"></span><span class="label">Abyss</span></button>
+      <button type="button" data-set="lagoon" aria-pressed="false"><span class="dot" style="background:#63e6b8"></span><span class="label">Lagoon</span></button>
+      <button type="button" data-set="drift" aria-pressed="false"><span class="dot" style="background:#8fb0ff"></span><span class="label">Drift</span></button>
+    </div>
   </div>
 </header>
 
 <main id="top">
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow">Cohorts open · Spring 2027</p>
+      <p class="eyebrow" id="eyebrow">Cohorts open · Spring 2027</p>
       <h1>Learn the skills that <em>compound</em>.</h1>
       <p>Six-week, small-group programs in data, product and applied AI. You build one real thing end to end, with someone senior looking over your shoulder the whole way.</p>
       <div class="actions">
@@ -199,18 +224,9 @@
       </div>
 
       <div class="steps">
-        <div class="step" data-n="1">
-          <h3>Apply</h3>
-          <p>A short form and a 20-minute call. We care about what you have built, not where you studied.</p>
-        </div>
-        <div class="step" data-n="2">
-          <h3>Build</h3>
-          <p>One project, six weekly milestones. Your mentor reviews every increment before the next one starts.</p>
-        </div>
-        <div class="step" data-n="3">
-          <h3>Ship</h3>
-          <p>Demo day to the cohort and a public write-up. You leave with something finished and defensible.</p>
-        </div>
+        <div class="step" data-n="1"><h3>Apply</h3><p>A short form and a 20-minute call. We care about what you have built, not where you studied.</p></div>
+        <div class="step" data-n="2"><h3>Build</h3><p>One project, six weekly milestones. Your mentor reviews every increment before the next one starts.</p></div>
+        <div class="step" data-n="3"><h3>Ship</h3><p>Demo day to the cohort and a public write-up. You leave with something finished and defensible.</p></div>
       </div>
     </div>
   </section>
@@ -235,15 +251,36 @@
       <p style="margin:0"><a href="#top">Back to top</a></p>
     </div>
     <p class="credits">
-      Photographs: <a href="https://commons.wikimedia.org/wiki/File:Eilat_Dolphin_Reef_(3).jpg">dolphin in the light</a>
-      and <a href="https://commons.wikimedia.org/wiki/File:009_Pod_of_Spinner_dolphins_swimming_in_the_Indian_ocean.jpg">spinner dolphin pod</a>,
+      Photographs:
+      <a href="https://commons.wikimedia.org/wiki/File:Eilat_Dolphin_Reef_(3).jpg">dolphin</a>,
+      <a href="https://commons.wikimedia.org/wiki/File:Green_Sea_Turtle,_Ningaloo_Reef.jpg">green sea turtle</a>,
+      <a href="https://commons.wikimedia.org/wiki/File:Whale_Shark_and_Freediver.jpg">whale shark and freediver</a>,
+      <a href="https://commons.wikimedia.org/wiki/File:Giant_Manta_AdF.jpg">giant manta</a>,
       Wikimedia Commons, CC BY-SA 4.0.
     </p>
   </div>
 </footer>
 
 <script>
-  document.getElementById('year').textContent = new Date().getFullYear();
+  (function(){
+    var root=document.documentElement, KEY='boa-theme';
+    var names={abyss:'Abyss',lagoon:'Lagoon',drift:'Drift'};
+    var eyebrow={abyss:'Cohorts open · Spring 2027',lagoon:'Cohorts open · Spring 2027',drift:'Cohorts open · Spring 2027'};
+    function apply(name){
+      if(!names[name]) name='abyss';
+      root.setAttribute('data-theme',name);
+      document.querySelectorAll('.themes button').forEach(function(b){
+        b.setAttribute('aria-pressed', String(b.dataset.set===name));
+      });
+      try{localStorage.setItem(KEY,name)}catch(e){}
+    }
+    document.querySelectorAll('.themes button').forEach(function(b){
+      b.addEventListener('click',function(){apply(b.dataset.set)});
+    });
+    var saved=null; try{saved=localStorage.getItem(KEY)}catch(e){}
+    apply(saved||'abyss');
+    document.getElementById('year').textContent=new Date().getFullYear();
+  })();
 </script>
 </body>
 </html>
