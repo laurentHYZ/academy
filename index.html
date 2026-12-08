@@ -13,6 +13,7 @@
     --bg:#04090f; --bg2:#0b1a2a; --ink:#e9f5ff; --muted:#8fabc4;
     --accent:#5fd0ff; --warm:#ffd08a;
     --line:rgba(120,196,255,.14); --line-strong:rgba(120,196,255,.28);
+    --v1:rgba(4,9,15,.5); --v2:rgba(4,9,15,.86); --v3:var(--bg);
     --hero:url("img/hero-abyss.jpg"); --band:url("img/dolphin-pod.jpg");
   }
   html[data-theme="lagoon"]{
@@ -21,6 +22,34 @@
     --line:rgba(99,230,184,.16); --line-strong:rgba(99,230,184,.32);
     --hero:url("img/hero-lagoon.jpg"); --band:url("img/band-manta.jpg");
   }
+  html[data-theme="shoal"] .hero::after{
+    background:radial-gradient(78% 120% at 6% 52%,rgba(1,14,20,.88),rgba(1,14,20,.5) 44%,transparent 72%)}
+  html[data-theme="shoal"]{
+    --bg:#01111a; --bg2:#04242f; --ink:#e8fcff; --muted:#89b6c4;
+    --accent:#57e6dd; --warm:#ffd9a0;
+    --line:rgba(87,230,221,.16); --line-strong:rgba(87,230,221,.32);
+    --v1:rgba(1,14,20,.3); --v2:rgba(1,14,20,.55); --v3:rgba(1,14,20,.55);
+    --hero:url("img/hero-shoal.jpg"); --band:url("img/dolphin-pod.jpg");
+  }
+  html[data-theme="dusk"]{
+    --bg:#0a0918; --bg2:#1a1233; --ink:#fdf1e6; --muted:#b3a0b6;
+    --accent:#ffb562; --warm:#ff8f6b;
+    --line:rgba(255,181,98,.16); --line-strong:rgba(255,181,98,.32);
+    --v1:rgba(12,10,26,.18); --v2:rgba(12,10,26,.42); --v3:rgba(12,10,26,.5);
+    --hero:url("img/hero-dusk.jpg"); --band:url("img/band-manta.jpg");
+  }
+  html[data-theme="dusk"] .band-section{
+    background:
+      radial-gradient(52% 70% at 84% 82%,rgba(255,150,90,.20),transparent 68%),
+      radial-gradient(40% 60% at 10% 20%,rgba(120,90,200,.16),transparent 70%),
+      linear-gradient(180deg,#08091d,#171034 48%,#3a1c31 74%,#0a0b20)}
+  html[data-theme="dusk"] .hero{
+    background:
+      radial-gradient(46% 34% at 68% 61%,rgba(255,205,140,.55),rgba(255,150,90,.18) 45%,transparent 72%),
+      radial-gradient(120% 60% at 50% 100%,rgba(6,8,18,.9),transparent 62%),
+      linear-gradient(180deg,#070c26 0%,#141238 18%,#2b1c48 32%,#5b2f4f 44%,#a34a44 53%,#e58a4a 59%,#ffcf85 62%,#3a2340 64%,#0b0d1e 74%,#05070f 100%)}
+  html[data-theme="dusk"] .hero::after{
+    background:radial-gradient(66% 110% at 4% 50%,rgba(7,10,26,.8),rgba(7,10,26,.35) 46%,transparent 74%)}
   html[data-theme="drift"]{
     --bg:#060a1c; --bg2:#0c1430; --ink:#eaf0ff; --muted:#97a6c8;
     --accent:#8fb0ff; --warm:#ff9d7a;
@@ -71,7 +100,7 @@
   .btn.solid:hover{filter:brightness(1.08)}
 
   .hero{position:relative;padding:8rem 0 7rem;overflow:hidden;
-    background:linear-gradient(180deg,rgba(4,9,15,.5),rgba(4,9,15,.86) 55%,var(--bg) 96%),var(--hero) center/cover no-repeat;
+    background:linear-gradient(180deg,var(--v1),var(--v2) 55%,var(--v3) 96%),var(--hero) center/cover no-repeat;
     transition:background-image .5s ease}
   .hero::after{content:"";position:absolute;inset:0;
     background:linear-gradient(180deg,rgba(4,9,15,.25),transparent 45%,var(--bg) 100%);pointer-events:none}
@@ -169,6 +198,8 @@
       <button type="button" data-set="abyss" aria-pressed="true" title="Abyss — dolphin, cyan"><span class="dot" style="background:#5fd0ff;color:#5fd0ff"></span><span class="label">Abyss</span></button>
       <button type="button" data-set="lagoon" aria-pressed="false" title="Lagoon — sea turtle, seafoam"><span class="dot" style="background:#63e6b8;color:#63e6b8"></span><span class="label">Lagoon</span></button>
       <button type="button" data-set="drift" aria-pressed="false" title="Drift — whale shark, periwinkle"><span class="dot" style="background:#8fb0ff;color:#8fb0ff"></span><span class="label">Drift</span></button>
+      <button type="button" data-set="shoal" aria-pressed="false" title="Shoal — backlit reef, turquoise"><span class="dot" style="background:#57e6dd;color:#57e6dd"></span><span class="label">Shoal</span></button>
+      <button type="button" data-set="dusk" aria-pressed="false" title="Dusk — ocean sunset, amber"><span class="dot" style="background:#ffb562;color:#ffb562"></span><span class="label">Dusk</span></button>
     </div>
   </div>
 </header>
@@ -263,7 +294,7 @@
       <a href="https://commons.wikimedia.org/wiki/File:Green_Sea_Turtle,_Ningaloo_Reef.jpg">green sea turtle</a>,
       <a href="https://commons.wikimedia.org/wiki/File:Whale_Shark_and_Freediver.jpg">whale shark and freediver</a>,
       <a href="https://commons.wikimedia.org/wiki/File:Giant_Manta_AdF.jpg">giant manta</a>,
-      Wikimedia Commons, CC BY-SA 4.0.
+      Wikimedia Commons, CC BY-SA 4.0. Sardine-run photograph by Nature Picture Library, Public domain (CC0). The Dusk theme uses a rendered CSS gradient, no photograph.
     </p>
   </div>
 </footer>
@@ -271,7 +302,7 @@
 <script>
   (function(){
     var root=document.documentElement, KEY='boa-theme';
-    var names={abyss:'Abyss',lagoon:'Lagoon',drift:'Drift'};
+    var names={abyss:'Abyss',lagoon:'Lagoon',drift:'Drift',shoal:'Shoal',dusk:'Dusk'};
     var eyebrow={abyss:'Cohorts open · Spring 2027',lagoon:'Cohorts open · Spring 2027',drift:'Cohorts open · Spring 2027'};
     function apply(name){
       if(!names[name]) name='abyss';

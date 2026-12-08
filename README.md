@@ -8,7 +8,7 @@ applied AI. Single static page, no build step, no dependencies beyond Google Fon
 ## Contents
 
 - `index.html` — the whole site (HTML + CSS + JS in one file). Three dark-blue themes
-  selectable from the header (Abyss, Lagoon, Drift); the choice persists in `localStorage`
+  selectable from the header (Abyss, Lagoon, Drift, Shoal, Dusk); the choice persists in `localStorage`
 - `img/` — marine photography, one hero per theme plus band images (CC BY-SA 4.0, credited in the footer)
 - `Dockerfile` + `nginx.conf` — nginx image serving the page with cache revalidation
   (no-cache + ETag) and gzip
