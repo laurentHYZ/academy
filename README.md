@@ -1,46 +1,57 @@
 # Blue Ocean Academy
 
-Landing page for Blue Ocean Academy — small, six-week cohorts in data, product and
-applied AI. Single static page, no build step, no dependencies beyond Google Fonts.
+Training platform: French-first catalogue, cohort booking, company blocks, 1:1 calls
+and a complete agent surface (OpenAPI + MCP + CLI) generated from one contract.
 
 **Live:** https://academy.apps.blueocean.monster
 
-## Contents
+## Shape
 
-- `index.html` — the whole site (HTML + CSS + JS in one file). Three dark-blue themes
-  selectable from the header (Abyss, Lagoon, Drift, Shoal, Dusk); the choice persists in `localStorage`
-- `img/` — marine photography, one hero per theme plus band images (CC BY-SA 4.0, credited in the footer)
-- `Dockerfile` + `nginx.conf` — nginx image serving the page with cache revalidation
-  (no-cache + ETag) and gzip
-- `.dockerignore` — keeps docs and git metadata out of the image
-
-## Run locally
-
-Open `index.html` in a browser, or serve the folder:
-
-```bash
-python3 -m http.server 8000
+```
+app/            Next.js 15 App Router — / (FR), /en, /formations/[slug]
+  openapi.json  spec built from contract/
+  llms.txt      short agent context
+  offerings     GET  public catalogue
+  cohorts/[id]  GET  exact availability
+  call-slots    GET  open 1:1 slots
+  api/health    GET  db + migration state
+contract/       single source of truth
+  types.ts      Field/Op descriptors
+  schema.ts     descriptor -> zod (handlers) + JSON Schema (OpenAPI, MCP)
+  ops.ts        the 10 operations, model-facing descriptions, error catalogue
+  openapi.ts    spec builder
+  openapi.json  committed artifact (npm run contract:dump)
+  tools.json    committed MCP/CLI artifact
+lib/            pool, migration runner, db helper, catalogue queries, i18n
+migrations/     ordered SQL, applied at boot under an advisory lock
 ```
 
-Then http://localhost:8000
+Nothing hand-writes the spec: `contract/ops.ts` feeds OpenAPI, the MCP tool list and
+the CLI. `npm run contract:dump -- --check` fails CI when a committed artifact drifts.
+
+## Local
+
+```bash
+npm ci
+# needs a Postgres; any dev database works
+export DATABASE_URL=postgres://user:pass@127.0.0.1:5432/academy_dev
+npm run migrate     # or just start the app, migrations run on first query
+npm run dev
+```
+
+Health: `curl localhost:3000/api/health`
+
+## Migrations
+
+`migrations/NNNN_name.sql`, sorted by filename, applied once inside a transaction and
+recorded in `schema_migrations` with a checksum. An edited applied file is a hard error —
+add a new migration instead. Concurrent boots serialise on `pg_advisory_lock`.
 
 ## Deploy
 
-Built as a static nginx image:
+Dockerfile multi-stage, standalone output, port 3000, health `GET /api/health`.
+Coolify application `academy` (project Blue Ocean), Postgres `academy-db` on the
+internal network, `DATABASE_URL` + `PG_POOL_MAX` as runtime env.
 
-```bash
-docker build -t academy .
-docker run --rm -p 8080:80 academy
-```
-
-`nginx.conf` sends `Cache-Control: no-cache` so a content change appears on the next
-reload without a hard refresh; unchanged files still answer 304 via ETag.
-
-In Coolify the application is a Dockerfile build from this repository, branch `main`,
-with automatic deployment on push (same setup as Chalucet).
-
-## Editing
-
-Everything is in `index.html`: design tokens live in the `:root` block at the top of
-the stylesheet, the three programs are `<article class="card">` blocks, and the only
-JavaScript sets the footer year.
+The previous static landing page lives in git history (`3cd366c`); check it out to
+roll back.

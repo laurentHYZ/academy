@@ -1,5 +1,12 @@
+node_modules
+.next
 .git
 .gitignore
-README.md
 .dockerignore
 Dockerfile
+README.md
+PLAN.md
+PLAN-review.md
+index.html
+img
+nginx.conf
