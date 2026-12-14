@@ -8,22 +8,25 @@ import { buildOpenApi } from '../contract/openapi';
 import { ops } from '../contract/ops';
 
 const root = process.cwd();
+const tools = JSON.stringify(
+  ops.map((op) => ({
+    name: op.id,
+    description: op.description,
+    method: op.method,
+    path: op.path,
+    scope: op.scope,
+    write: op.write,
+    cli: `train ${op.id.replace(/_/g, '-')}`,
+  })),
+  null,
+  2,
+) + '\n';
+
 const files: Record<string, string> = {
   'contract/openapi.json': JSON.stringify(buildOpenApi(), null, 2) + '\n',
-  'contract/tools.json':
-    JSON.stringify(
-      ops.map((op) => ({
-        name: op.id,
-        description: op.description,
-        method: op.method,
-        path: op.path,
-        scope: op.scope,
-        write: op.write,
-        cli: `train ${op.id.replace(/_/g, '-')}`,
-      })),
-      null,
-      2,
-    ) + '\n',
+  'contract/tools.json': tools,
+  // Same artifact inside the CLI package, so a global install ships its own copy.
+  'cli/tools.json': tools,
 };
 
 async function main() {

@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "type": "module",
   "bin": { "train": "./train.mjs" },
-  "files": ["train.mjs", "../contract/tools.json"],
+  "files": ["train.mjs", "tools.json"],
   "description": "Book Blue Ocean Academy training from the terminal",
   "license": "MIT"
 }

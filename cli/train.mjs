@@ -7,12 +7,17 @@
  *
  * Auth: TRAIN_TOKEN (an API key or an OAuth access token), or ~/.config/train/token.
  */
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import path from 'node:path';
 
 const BASE = process.env.TRAIN_BASE ?? 'https://academy.apps.blueocean.monster';
-const SPEC_PATH = path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'contract', 'tools.json');
+const HERE = path.dirname(new URL(import.meta.url).pathname);
+// Installed package: tools.json sits next to the script. Repo checkout: it is one level up.
+const SPEC_PATH = [
+  path.join(HERE, 'tools.json'),
+  path.join(HERE, '..', 'contract', 'tools.json'),
+].find((p) => existsSync(p)) ?? path.join(HERE, 'tools.json');
 
 const EXIT = { ok: 0, usage: 2, auth: 3, conflict: 4, server: 5 };
 
