@@ -39,9 +39,16 @@ export function Catalogue({ lang, offerings }: { lang: Lang; offerings: Offering
                 ))}
                 {course.cohorts.length === 0 && <p className="seats full">{t.catalogue.full}</p>}
               </dl>
-              <Link className="cta" href={`${base}/${course.slug}`}>
-                {t.catalogue.cta}
-              </Link>
+              <div className="card-actions">
+                {next && next.available > 0 && (
+                  <Link className="cta solid" href={`/reserver?cohort=${next.id}`}>
+                    {lang === 'fr' ? 'Réserver' : 'Book'}
+                  </Link>
+                )}
+                <Link className="cta" href={`${base}/${course.slug}`}>
+                  {t.catalogue.cta}
+                </Link>
+              </div>
             </li>
           );
         })}

@@ -1,0 +1,98 @@
+/* forms, account, payment, admin — appended to the catalogue styles */
+
+.auth, .pay { max-width: 520px; width: 100%; margin: 0 auto; padding: 56px 24px 80px; flex: 1; }
+.auth h1, .pay h1 { font-size: clamp(28px, 4vw, 38px); letter-spacing: -0.03em; margin: 0 0 10px; }
+.muted { color: var(--muted); }
+.tiny { font-size: 13px; color: var(--muted); margin-top: 14px; }
+
+.form-card {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(11, 42, 58, 0.55);
+}
+.form-card.inline { grid-template-columns: 1fr auto; align-items: end; }
+.form-card label { display: grid; gap: 6px; font-size: 14px; color: var(--muted); }
+.form-card label span { color: var(--muted); }
+.form-card input[type='text'],
+.form-card input[type='email'],
+.form-card input[type='password'],
+.form-card input[type='number'],
+.form-card textarea {
+  width: 100%;
+  background: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--foam);
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 15px;
+}
+.form-card input:focus, .form-card textarea:focus {
+  outline: none;
+  border-color: var(--accent-dim);
+  box-shadow: 0 0 0 3px rgba(95, 208, 189, 0.12);
+}
+.form-card textarea { resize: vertical; }
+.checkbox { grid-template-columns: auto 1fr !important; align-items: start; gap: 10px !important; font-size: 13px; }
+.checkbox input { margin-top: 3px; }
+.radios { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
+.radios label { display: flex; align-items: center; gap: 10px; color: var(--foam); font-size: 14px; }
+.total { margin: 6px 0 0; font-size: 15px; color: var(--muted); }
+.total strong { color: var(--foam); font-size: 20px; }
+.vat-inline { font-size: 12px; display: block; color: var(--muted); }
+.total-big { font-size: 42px; font-weight: 600; letter-spacing: -0.03em; margin: 8px 0 0; }
+.form-error { color: #ff9b8a; font-size: 14px; margin: 8px 0 0; }
+.form-ok { color: var(--accent); font-size: 14px; margin: 8px 0 0; }
+.alt-action { margin-top: 16px; font-size: 14px; color: var(--muted); }
+.alt-action a { color: var(--accent); }
+.cta.ghost { border-color: var(--line); color: var(--muted); }
+.cta.ghost:hover { color: var(--foam); border-color: var(--muted); }
+.cta:disabled { opacity: 0.55; cursor: progress; }
+.cta.tiny { padding: 4px 10px; font-size: 12px; }
+
+.notice-box {
+  margin-top: 24px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  background: rgba(95, 208, 189, 0.06);
+}
+.notice-box p { margin: 0 0 10px; }
+.notice-box p:last-child { margin-bottom: 0; }
+
+.demo-warning {
+  margin: 22px 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: rgba(227, 165, 94, 0.10);
+  border: 1px solid rgba(227, 165, 94, 0.35);
+  color: var(--warn);
+  font-size: 14px;
+}
+
+.account-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.account-head h1 { margin-bottom: 4px; }
+
+.sessions li.selected { border-color: var(--accent-dim); }
+
+.pill {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.pill.paid, .pill.assigned, .pill.active { color: var(--accent); border-color: var(--accent-dim); }
+.pill.pending_approval, .pill.pending { color: var(--warn); border-color: rgba(227, 165, 94, 0.4); }
+.pill.cancelled, .pill.revoked, .pill.draft { color: var(--muted); }
+
+.legal p { color: var(--muted); margin: 0 0 14px; }
+.legal h2 { margin-top: 32px; }
+.admin h2 { margin-top: 36px; }

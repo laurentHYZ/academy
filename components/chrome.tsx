@@ -25,6 +25,7 @@ export function Header({ lang }: { lang: Lang }) {
         <Link href={lang === 'fr' ? '/#catalogue' : '/en#catalogue'}>{t.nav.courses}</Link>
         <Link href={lang === 'fr' ? '/#appels' : '/en#appels'}>{t.nav.calls}</Link>
         <Link href={lang === 'fr' ? '/#entreprise' : '/en#entreprise'}>{t.nav.company}</Link>
+        <Link href="/mon-compte">{t.nav.account}</Link>
         <Link href={other} className="lang-switch" lang={lang === 'fr' ? 'en' : 'fr'}>
           {t.lang}
         </Link>
